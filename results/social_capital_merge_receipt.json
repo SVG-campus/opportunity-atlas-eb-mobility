@@ -1,0 +1,13 @@
+{
+  "data_sources": "REAL Opportunity Atlas (72k tracts) x REAL Social Capital Atlas (Chetty et al. 2022 Nature)",
+  "n_matched_counties": 3018,
+  "pearson_r_ec_vs_mobility": 0.722,
+  "r2_ec_alone": 0.5213,
+  "ec_coef_bivariate": 0.2519,
+  "ec_se_hc1": 0.0048,
+  "ec_t_stat": 52.25,
+  "multi_r2": 0.5483,
+  "ec_coef_multi": 0.2696,
+  "clustering_coef_multi": 0.5262,
+  "volunteering_coef_multi": -0.0203
+}
