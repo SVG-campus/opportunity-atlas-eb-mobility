@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opportunity Atlas — EB-Shrunk Mobility Explorer</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 28px auto; padding: 0 18px; color: #0f172a; background: #f8fafc; }
+  h1 { font-size: 1.55rem; margin-bottom: 4px; border-bottom: 3px solid #e77500; padding-bottom: 6px; }
+  .sub { color: #475569; font-size: 0.92rem; margin-bottom: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #1d4ed8; padding: 10px 12px; border-radius: 4px; }
+  .kpi small { color: #64748b; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; }
+  .kpi div { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+  input { padding: 7px 10px; width: 260px; border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 10px; }
+  button { padding: 7px 12px; margin-left: 6px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 0.9rem; }
+  th { background: #0f172a; color: #fff; padding: 8px; text-align: left; }
+  td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
+  .bar-bg { background: #e2e8f0; height: 10px; border-radius: 3px; width: 140px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .bar-fg { background: #0f766e; height: 10px; border-radius: 3px; }
+  .bar-fg.low { background: #b91c1c; }
+  .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; background: #dbeafe; color: #1e40af; }
+  .tag.low { background: #fee2e2; color: #991b1b; }
+  footer { margin-top: 16px; color: #64748b; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+  <h1>Opportunity Atlas — Empirical-Bayes Mobility Explorer</h1>
+  <p class="sub">Real Opportunity Insights data (<strong>72,007 clean U.S. Census tracts</strong>; Kline–Rose–Walters 2022 <em>QJE</em> / Morris 1983 EB shrinkage). Large Commuting Zones (&ge;150 tracts).</p>
+  <div class="kpis">
+    <div class="kpi"><small>Precision-Weighted Mean</small><div>0.3918</div></div>
+    <div class="kpi"><small>True Signal (&tau; / Raw SD)</small><div>0.0654 / 0.0713</div></div>
+    <div class="kpi"><small>Avg Shrinkage Weight B</small><div>0.1319</div></div>
+    <div class="kpi"><small>White &minus; Black Gap (p25)</small><div>+10.2 ranks</div></div>
+  </div>
+  <div>
+    <input id="q" placeholder="Search commuting zone (e.g., Newark)...">
+    <button onclick="setFilter('all')">All (10)</button>
+    <button class="sec" onclick="setFilter('Top')">Top 5</button>
+    <button class="sec" onclick="setFilter('Low')">Bottom 5</button>
+  </div>
+  <table>
+    <thead><tr><th>Group</th><th>Commuting Zone</th><th>Tracts</th><th>Raw Mean</th><th>EB-Shrunk Mean</th><th>Jail Rate (p25)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer>Source: <code>opportunityinsights.org/data</code> (<code>tract_outcomes_simple.csv</code>). Note: Newark NJ &amp; Toms River NJ both rank in the Top 5 large U.S. commuting zones.</footer>
+<script>
+const DATA = [
+  {g:"Top", cz:"Salt Lake City", n:342, raw:0.4771, eb:0.4636, jail:0.0187},
+  {g:"Top", cz:"San Francisco", n:1098, raw:0.4745, eb:0.4576, jail:0.0114},
+  {g:"Top", cz:"San Jose", n:524, raw:0.4700, eb:0.4566, jail:0.0126},
+  {g:"Top", cz:"Toms River (NJ)", n:266, raw:0.4756, eb:0.4562, jail:0.0137},
+  {g:"Top", cz:"Newark (NJ)", n:1333, raw:0.4749, eb:0.4554, jail:0.0164},
+  {g:"Low", cz:"Memphis", n:287, raw:0.3551, eb:0.3540, jail:0.0344},
+  {g:"Low", cz:"Florence", n:156, raw:0.3677, eb:0.3672, jail:0.0270},
+  {g:"Low", cz:"Columbia", n:200, raw:0.3708, eb:0.3692, jail:0.0333},
+  {g:"Low", cz:"Greensboro", n:274, raw:0.3721, eb:0.3710, jail:0.0283},
+  {g:"Low", cz:"Greenville", n:232, raw:0.3737, eb:0.3735, jail:0.0233}
+];
+let grp = "all";
+function setFilter(g){ grp = g; render(); }
+function render(){
+  const q = document.getElementById("q").value.toLowerCase();
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = DATA.filter(d => (grp==="all"||d.g===grp) && d.cz.toLowerCase().includes(q)).map(d => {
+    const pct = Math.max(8, Math.min(100, ((d.eb - 0.32) / 0.17) * 100));
+    const cls = d.g==="Low" ? "low" : "";
+    return `<tr><td><span class="tag ${cls}">${d.g}</span></td><td><strong>${d.cz}</strong></td><td>${d.n}</td><td>${d.raw.toFixed(3)}</td><td><span class="bar-bg"><span class="bar-fg ${cls}" style="width:${pct}%"></span></span><strong>${d.eb.toFixed(3)}</strong></td><td>${(100*d.jail).toFixed(2)}%</td></tr>`;
+  }).join("");
+}
+document.getElementById("q").addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
