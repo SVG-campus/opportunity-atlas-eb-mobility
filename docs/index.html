@@ -2,75 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Opportunity Atlas — EB-Shrunk Mobility Explorer</title>
+<title>Opportunity Atlas &times; Social Capital Atlas — Interactive Explorer</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 28px auto; padding: 0 18px; color: #0f172a; background: #f8fafc; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 1020px; margin: 24px auto; padding: 0 18px; color: #0f172a; background: #f8fafc; }
   h1 { font-size: 1.55rem; margin-bottom: 4px; border-bottom: 3px solid #e77500; padding-bottom: 6px; }
-  .sub { color: #475569; font-size: 0.92rem; margin-bottom: 18px; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .sub { color: #475569; font-size: 0.92rem; margin-bottom: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 16px; }
   .kpi { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid #1d4ed8; padding: 10px 12px; border-radius: 4px; }
-  .kpi small { color: #64748b; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; }
-  .kpi div { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+  .kpi small { color: #64748b; text-transform: uppercase; font-size: 0.68rem; font-weight: 700; }
+  .kpi div { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+  .tabs button { padding: 8px 14px; margin-right: 6px; margin-bottom: 12px; border: 1px solid #0f172a; background: #fff; color: #0f172a; border-radius: 4px; cursor: pointer; font-weight: 600; }
+  .tabs button.active { background: #0f172a; color: #fff; }
   input { padding: 7px 10px; width: 260px; border: 1px solid #94a3b8; border-radius: 4px; margin-bottom: 10px; }
-  button { padding: 7px 12px; margin-left: 6px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; border-radius: 4px; cursor: pointer; }
-  button.sec { background: #fff; color: #1d4ed8; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 0.9rem; }
+  button.flt { padding: 7px 11px; margin-left: 5px; border: 1px solid #1d4ed8; background: #fff; color: #1d4ed8; border-radius: 4px; cursor: pointer; }
+  button.flt.on { background: #1d4ed8; color: #fff; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #cbd5e1; font-size: 0.88rem; }
   th { background: #0f172a; color: #fff; padding: 8px; text-align: left; }
   td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; }
-  .bar-bg { background: #e2e8f0; height: 10px; border-radius: 3px; width: 140px; display: inline-block; vertical-align: middle; margin-right: 6px; }
-  .bar-fg { background: #0f766e; height: 10px; border-radius: 3px; }
+  .bar-bg { background: #e2e8f0; height: 9px; border-radius: 3px; width: 120px; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .bar-fg { background: #0f766e; height: 9px; border-radius: 3px; }
   .bar-fg.low { background: #b91c1c; }
-  .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; background: #dbeafe; color: #1e40af; }
+  .bar-fg.ec { background: #1d4ed8; }
+  .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; background: #dbeafe; color: #1e40af; }
   .tag.low { background: #fee2e2; color: #991b1b; }
-  footer { margin-top: 16px; color: #64748b; font-size: 0.8rem; }
+  .hide { display: none; }
+  footer { margin-top: 16px; color: #64748b; font-size: 0.78rem; }
 </style>
 </head>
 <body>
-  <h1>Opportunity Atlas — Empirical-Bayes Mobility Explorer</h1>
-  <p class="sub">Real Opportunity Insights data (<strong>72,007 clean U.S. Census tracts</strong>; Kline–Rose–Walters 2022 <em>QJE</em> / Morris 1983 EB shrinkage). Large Commuting Zones (&ge;150 tracts).</p>
+  <h1>Opportunity Atlas &times; Social Capital Atlas — Mobility Explorer</h1>
+  <p class="sub">Real public data: <strong>72,007 U.S. Census tracts</strong> (EB-shrunk) merged with <strong>3,018 matched U.S. counties</strong> from Chetty et al. (2022, <em>Nature</em>).</p>
   <div class="kpis">
-    <div class="kpi"><small>Precision-Weighted Mean</small><div>0.3918</div></div>
+    <div class="kpi"><small>EC &times; Mobility Pearson r</small><div>0.7220 (R&sup2;=52.1%)</div></div>
+    <div class="kpi"><small>HC1 t-stat (3,018 counties)</small><div>t = 52.25</div></div>
     <div class="kpi"><small>True Signal (&tau; / Raw SD)</small><div>0.0654 / 0.0713</div></div>
-    <div class="kpi"><small>Avg Shrinkage Weight B</small><div>0.1319</div></div>
     <div class="kpi"><small>White &minus; Black Gap (p25)</small><div>+10.2 ranks</div></div>
   </div>
-  <div>
-    <input id="q" placeholder="Search commuting zone (e.g., Newark)...">
-    <button onclick="setFilter('all')">All (10)</button>
-    <button class="sec" onclick="setFilter('Top')">Top 5</button>
-    <button class="sec" onclick="setFilter('Low')">Bottom 5</button>
+  <div class="tabs">
+    <button id="t-cz" class="active" onclick="showTab('cz')">Large Commuting Zones (EB-Shrunk)</button>
+    <button id="t-sc" onclick="showTab('sc')">Top 25 U.S. Counties (Social Capital &times; Mobility)</button>
   </div>
-  <table>
-    <thead><tr><th>Group</th><th>Commuting Zone</th><th>Tracts</th><th>Raw Mean</th><th>EB-Shrunk Mean</th><th>Jail Rate (p25)</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <footer>Source: <code>opportunityinsights.org/data</code> (<code>tract_outcomes_simple.csv</code>). Note: Newark NJ &amp; Toms River NJ both rank in the Top 5 large U.S. commuting zones.</footer>
+  <div id="view-cz">
+    <div>
+      <input id="q-cz" placeholder="Search CZ (e.g., Newark)...">
+      <button class="flt on" onclick="setGrp('all',this)">All</button>
+      <button class="flt" onclick="setGrp('Top',this)">Top 5</button>
+      <button class="flt" onclick="setGrp('Low',this)">Bottom 5</button>
+    </div>
+    <table><thead><tr><th>Group</th><th>Commuting Zone</th><th>Tracts</th><th>Raw Mean</th><th>EB-Shrunk</th><th>Jail (p25)</th></tr></thead><tbody id="rows-cz"></tbody></table>
+  </div>
+  <div id="view-sc" class="hide">
+    <input id="q-sc" placeholder="Search county (e.g., Queens, Orange)...">
+    <table><thead><tr><th>FIPS</th><th>County</th><th>Tracts</th><th>Econ Connectedness (EC)</th><th>Mobility (kfr p25)</th></tr></thead><tbody id="rows-sc"></tbody></table>
+  </div>
+  <footer>Sources: <code>opportunityinsights.org/data</code> (<code>tract_outcomes_simple.csv</code>) &amp; HDX Social Capital Atlas (<code>social_capital_county.csv</code>). Multi-factor OLS (EC + clustering + volunteering): R&sup2; = 0.5483.</footer>
 <script>
-const DATA = [
-  {g:"Top", cz:"Salt Lake City", n:342, raw:0.4771, eb:0.4636, jail:0.0187},
-  {g:"Top", cz:"San Francisco", n:1098, raw:0.4745, eb:0.4576, jail:0.0114},
-  {g:"Top", cz:"San Jose", n:524, raw:0.4700, eb:0.4566, jail:0.0126},
-  {g:"Top", cz:"Toms River (NJ)", n:266, raw:0.4756, eb:0.4562, jail:0.0137},
-  {g:"Top", cz:"Newark (NJ)", n:1333, raw:0.4749, eb:0.4554, jail:0.0164},
-  {g:"Low", cz:"Memphis", n:287, raw:0.3551, eb:0.3540, jail:0.0344},
-  {g:"Low", cz:"Florence", n:156, raw:0.3677, eb:0.3672, jail:0.0270},
-  {g:"Low", cz:"Columbia", n:200, raw:0.3708, eb:0.3692, jail:0.0333},
-  {g:"Low", cz:"Greensboro", n:274, raw:0.3721, eb:0.3710, jail:0.0283},
-  {g:"Low", cz:"Greenville", n:232, raw:0.3737, eb:0.3735, jail:0.0233}
+const CZ = [
+  {g:"Top",cz:"Salt Lake City",n:342,raw:0.4771,eb:0.4636,jail:0.0187},
+  {g:"Top",cz:"San Francisco",n:1098,raw:0.4745,eb:0.4576,jail:0.0114},
+  {g:"Top",cz:"San Jose",n:524,raw:0.4700,eb:0.4566,jail:0.0126},
+  {g:"Top",cz:"Toms River (NJ)",n:266,raw:0.4756,eb:0.4562,jail:0.0137},
+  {g:"Top",cz:"Newark (NJ)",n:1333,raw:0.4749,eb:0.4554,jail:0.0164},
+  {g:"Low",cz:"Memphis",n:287,raw:0.3551,eb:0.3540,jail:0.0344},
+  {g:"Low",cz:"Florence",n:156,raw:0.3677,eb:0.3672,jail:0.0270},
+  {g:"Low",cz:"Columbia",n:200,raw:0.3708,eb:0.3692,jail:0.0333},
+  {g:"Low",cz:"Greensboro",n:274,raw:0.3721,eb:0.3710,jail:0.0283},
+  {g:"Low",cz:"Greenville",n:232,raw:0.3737,eb:0.3735,jail:0.0233}
+];
+const SC = [
+  {fips:"06037",name:"Los Angeles, California",ec:0.736,kfr:0.422,t:2315},
+  {fips:"17031",name:"Cook, Illinois",ec:0.759,kfr:0.359,t:1316},
+  {fips:"48201",name:"Harris, Texas",ec:0.677,kfr:0.408,t:782},
+  {fips:"36047",name:"Kings, New York",ec:0.775,kfr:0.406,t:747},
+  {fips:"04013",name:"Maricopa, Arizona",ec:0.744,kfr:0.390,t:900},
+  {fips:"12086",name:"Miami-Dade, Florida",ec:0.586,kfr:0.393,t:503},
+  {fips:"06073",name:"San Diego, California",ec:0.908,kfr:0.419,t:624},
+  {fips:"48113",name:"Dallas, Texas",ec:0.634,kfr:0.365,t:528},
+  {fips:"06059",name:"Orange, California",ec:0.856,kfr:0.456,t:582},
+  {fips:"36081",name:"Queens, New York",ec:0.780,kfr:0.463,t:640},
+  {fips:"36005",name:"Bronx, New York",ec:0.681,kfr:0.381,t:328},
+  {fips:"26163",name:"Wayne, Michigan",ec:0.617,kfr:0.327,t:600},
+  {fips:"06071",name:"San Bernardino, California",ec:0.735,kfr:0.409,t:362},
+  {fips:"42101",name:"Philadelphia, Pennsylvania",ec:0.721,kfr:0.345,t:373},
+  {fips:"06065",name:"Riverside, California",ec:0.748,kfr:0.404,t:448},
+  {fips:"48029",name:"Bexar, Texas",ec:0.712,kfr:0.395,t:359},
+  {fips:"12011",name:"Broward, Florida",ec:0.752,kfr:0.382,t:360},
+  {fips:"48439",name:"Tarrant, Texas",ec:0.752,kfr:0.390,t:356},
+  {fips:"32003",name:"Clark, Nevada",ec:0.733,kfr:0.380,t:485},
+  {fips:"36061",name:"New York, New York",ec:0.827,kfr:0.404,t:280},
+  {fips:"39035",name:"Cuyahoga, Ohio",ec:0.702,kfr:0.342,t:443},
+  {fips:"06019",name:"Fresno, California",ec:0.578,kfr:0.383,t:197},
+  {fips:"48215",name:"Hidalgo, Texas",ec:0.522,kfr:0.433,t:111},
+  {fips:"06067",name:"Sacramento, California",ec:0.816,kfr:0.417,t:317},
+  {fips:"48141",name:"El Paso, Texas",ec:0.647,kfr:0.418,t:161}
 ];
 let grp = "all";
-function setFilter(g){ grp = g; render(); }
-function render(){
-  const q = document.getElementById("q").value.toLowerCase();
-  const tbody = document.getElementById("rows");
-  tbody.innerHTML = DATA.filter(d => (grp==="all"||d.g===grp) && d.cz.toLowerCase().includes(q)).map(d => {
-    const pct = Math.max(8, Math.min(100, ((d.eb - 0.32) / 0.17) * 100));
+function showTab(t){
+  document.getElementById("view-cz").classList.toggle("hide", t!=="cz");
+  document.getElementById("view-sc").classList.toggle("hide", t!=="sc");
+  document.getElementById("t-cz").classList.toggle("active", t==="cz");
+  document.getElementById("t-sc").classList.toggle("active", t==="sc");
+}
+function setGrp(g, btn){ grp=g; document.querySelectorAll("button.flt").forEach(b=>b.classList.remove("on")); btn.classList.add("on"); renderCZ(); }
+function renderCZ(){
+  const q = document.getElementById("q-cz").value.toLowerCase();
+  document.getElementById("rows-cz").innerHTML = CZ.filter(d=>(grp==="all"||d.g===grp)&&d.cz.toLowerCase().includes(q)).map(d=>{
+    const pct = Math.max(8, Math.min(100, ((d.eb-0.32)/0.17)*100));
     const cls = d.g==="Low" ? "low" : "";
     return `<tr><td><span class="tag ${cls}">${d.g}</span></td><td><strong>${d.cz}</strong></td><td>${d.n}</td><td>${d.raw.toFixed(3)}</td><td><span class="bar-bg"><span class="bar-fg ${cls}" style="width:${pct}%"></span></span><strong>${d.eb.toFixed(3)}</strong></td><td>${(100*d.jail).toFixed(2)}%</td></tr>`;
   }).join("");
 }
-document.getElementById("q").addEventListener("input", render);
-render();
+function renderSC(){
+  const q = document.getElementById("q-sc").value.toLowerCase();
+  document.getElementById("rows-sc").innerHTML = SC.filter(d=>d.name.toLowerCase().includes(q)||d.fips.includes(q)).map(d=>{
+    const ecP = Math.max(6, Math.min(100, (d.ec/1.1)*100));
+    const kfP = Math.max(6, Math.min(100, ((d.kfr-0.30)/0.20)*100));
+    return `<tr><td><code>${d.fips}</code></td><td><strong>${d.name}</strong></td><td>${d.t}</td><td><span class="bar-bg"><span class="bar-fg ec" style="width:${ecP}%"></span></span>${d.ec.toFixed(3)}</td><td><span class="bar-bg"><span class="bar-fg" style="width:${kfP}%"></span></span><strong>${d.kfr.toFixed(3)}</strong></td></tr>`;
+  }).join("");
+}
+document.getElementById("q-cz").addEventListener("input", renderCZ);
+document.getElementById("q-sc").addEventListener("input", renderSC);
+renderCZ(); renderSC();
 </script>
 </body>
 </html>
