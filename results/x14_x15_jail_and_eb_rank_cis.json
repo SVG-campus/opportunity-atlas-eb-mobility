@@ -1,0 +1,204 @@
+{
+  "x14_incarceration_heterogeneity": {
+    "n_tracts": 71880,
+    "tract_corr_kfr_vs_jail_p25": -0.4473,
+    "county_corr_ec_vs_jail_p25": -0.3599,
+    "mean_jail_p25_pooled": 0.0216,
+    "black_minus_white_jail_gap_pp": 3.35,
+    "paired_wb_jail_tracts": 27797,
+    "princeton_adjacent_counties": {
+      "Mercer_NJ": {
+        "n_tracts": 76,
+        "mean_jail_p25": 0.0336,
+        "p90_jail_tract": 0.0771
+      },
+      "Somerset_NJ": {
+        "n_tracts": 68,
+        "mean_jail_p25": 0.0119,
+        "p90_jail_tract": 0.0343
+      },
+      "Middlesex_NJ": {
+        "n_tracts": 175,
+        "mean_jail_p25": 0.0125,
+        "p90_jail_tract": 0.0327
+      }
+    }
+  },
+  "x15_large_cz_eb_rank_cis_B500": {
+    "n_large_czs_ge150_tracts": 104,
+    "top_12": [
+      {
+        "cz": "Salt Lake City",
+        "tracts": 342,
+        "mean_eb": 0.4635,
+        "rank": 1,
+        "rank_95ci": [
+          1,
+          1
+        ]
+      },
+      {
+        "cz": "San Francisco",
+        "tracts": 1098,
+        "mean_eb": 0.4575,
+        "rank": 2,
+        "rank_95ci": [
+          2,
+          4
+        ]
+      },
+      {
+        "cz": "San Jose",
+        "tracts": 524,
+        "mean_eb": 0.4565,
+        "rank": 3,
+        "rank_95ci": [
+          2,
+          6
+        ]
+      },
+      {
+        "cz": "Toms River",
+        "tracts": 266,
+        "mean_eb": 0.456,
+        "rank": 4,
+        "rank_95ci": [
+          2,
+          7
+        ]
+      },
+      {
+        "cz": "Newark",
+        "tracts": 1333,
+        "mean_eb": 0.4553,
+        "rank": 5,
+        "rank_95ci": [
+          3,
+          7
+        ]
+      },
+      {
+        "cz": "Des Moines",
+        "tracts": 158,
+        "mean_eb": 0.4547,
+        "rank": 6,
+        "rank_95ci": [
+          2,
+          9
+        ]
+      },
+      {
+        "cz": "Boston",
+        "tracts": 1123,
+        "mean_eb": 0.454,
+        "rank": 7,
+        "rank_95ci": [
+          4,
+          7
+        ]
+      },
+      {
+        "cz": "New York",
+        "tracts": 2934,
+        "mean_eb": 0.4515,
+        "rank": 8,
+        "rank_95ci": [
+          7,
+          10
+        ]
+      },
+      {
+        "cz": "Minneapolis",
+        "tracts": 758,
+        "mean_eb": 0.45,
+        "rank": 9,
+        "rank_95ci": [
+          8,
+          10
+        ]
+      },
+      {
+        "cz": "Honolulu",
+        "tracts": 233,
+        "mean_eb": 0.4498,
+        "rank": 10,
+        "rank_95ci": [
+          7,
+          11
+        ]
+      },
+      {
+        "cz": "Fort Collins",
+        "tracts": 154,
+        "mean_eb": 0.4454,
+        "rank": 11,
+        "rank_95ci": [
+          10,
+          15
+        ]
+      },
+      {
+        "cz": "Reading",
+        "tracts": 259,
+        "mean_eb": 0.4428,
+        "rank": 12,
+        "rank_95ci": [
+          11,
+          16
+        ]
+      }
+    ],
+    "bottom_5": [
+      {
+        "cz": "Knoxville",
+        "tracts": 193,
+        "mean_eb": 0.3762,
+        "rank": 100,
+        "rank_95ci": [
+          97,
+          101
+        ]
+      },
+      {
+        "cz": "Florence",
+        "tracts": 216,
+        "mean_eb": 0.3738,
+        "rank": 101,
+        "rank_95ci": [
+          99,
+          102
+        ]
+      },
+      {
+        "cz": "Greensboro",
+        "tracts": 274,
+        "mean_eb": 0.371,
+        "rank": 102,
+        "rank_95ci": [
+          101,
+          103
+        ]
+      },
+      {
+        "cz": "Greenville",
+        "tracts": 269,
+        "mean_eb": 0.3682,
+        "rank": 103,
+        "rank_95ci": [
+          102,
+          103
+        ]
+      },
+      {
+        "cz": "Memphis",
+        "tracts": 291,
+        "mean_eb": 0.3551,
+        "rank": 104,
+        "rank_95ci": [
+          104,
+          104
+        ]
+      }
+    ]
+  }
+}
