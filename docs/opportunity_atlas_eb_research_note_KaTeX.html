@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Opportunity Atlas EB Mobility & Incarceration (v1.1+X14-16)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+@page { size: letter; margin: 0.58in 0.60in 0.62in 0.60in; }
+* { box-sizing: border-box; }
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 9.35pt;
+  line-height: 1.44;
+  color: #161b22;
+  margin: 0;
+  padding: 0;
+}
+h1 { font-size: 16.5pt; line-height: 1.22; color: #0f2c4c; margin: 0 0 6pt 0; text-align: center; }
+h2 { font-size: 11.4pt; color: #0f2c4c; border-bottom: 1.2px solid #0f2c4c; padding-bottom: 2.5pt; margin: 13pt 0 6pt 0; break-after: avoid; }
+h3 { font-size: 9.9pt; color: #1d4e78; margin: 9pt 0 3.5pt 0; break-after: avoid; }
+p { margin: 0 0 6.2pt 0; text-align: justify; }
+ul, ol { margin: 2pt 0 6.5pt 16pt; padding: 0; }
+li { margin-bottom: 2.5pt; }
+.meta { text-align: center; font-size: 8.5pt; color: #444; margin-bottom: 10pt; font-family: 'Segoe UI', Arial, sans-serif; }
+.badge { display: inline-block; background: #eef4fa; color: #0f2c4c; border: 0.8px solid #b5c9de; border-radius: 3px; padding: 1.5pt 6pt; font-size: 7.4pt; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 600; margin: 0 2pt; }
+.abstract { background: #f6f8fa; border-left: 3px solid #0f2c4c; padding: 7.5pt 10pt; margin: 8pt 0 11pt 0; font-size: 8.8pt; break-inside: avoid; }
+.eq-box { background: #fbfcfd; border: 0.7px solid #d0d7de; border-radius: 3px; padding: 5pt 8pt; margin: 6pt 0 8pt 0; break-inside: avoid; text-align: center; }
+.eq-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.4pt; color: #57606a; text-align: right; margin-top: -3pt; }
+table.data { width: 100%; border-collapse: collapse; margin: 7pt 0 9pt 0; font-size: 8.0pt; font-family: 'Segoe UI', Arial, sans-serif; break-inside: avoid; }
+table.data th { background: #0f2c4c; color: #fff; padding: 4pt 5.5pt; text-align: left; font-weight: 600; border: 0.5px solid #0f2c4c; }
+table.data th.num, table.data td.num { text-align: right; }
+table.data td { padding: 3.3pt 5.5pt; border-bottom: 0.5px solid #d0d7de; vertical-align: top; }
+table.data tr:nth-child(even) td { background: #f7f9fc; }
+table.grid2 { width: 100%; border-collapse: separate; border-spacing: 6pt 0; margin: 6pt -6pt; break-inside: avoid; }
+table.grid2 td { width: 50%; vertical-align: top; background: #f8fafc; border: 0.7px solid #d0d7de; border-radius: 3px; padding: 6pt 8pt; font-size: 8.3pt; }
+.fig { margin: 8pt 0 10pt 0; text-align: center; break-inside: avoid; }
+.fig img { width: 100%; height: auto; border: 0.6px solid #d0d7de; border-radius: 2px; }
+.cap { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.7pt; color: #444; text-align: left; margin-top: 3pt; line-height: 1.32; }
+.callout { background: #fff8eb; border-left: 3px solid #c97a00; padding: 6pt 9pt; margin: 7pt 0; font-size: 8.5pt; break-inside: avoid; }
+.greenbox { background: #eef7f1; border-left: 3px solid #1e7a46; padding: 6pt 9pt; margin: 7pt 0; font-size: 8.5pt; break-inside: avoid; }
+.code-blk { font-family: 'Consolas', 'Courier New', monospace; font-size: 7.3pt; background: #f4f6f8; border: 0.6px solid #d0d7de; border-radius: 3px; padding: 5pt 7pt; white-space: pre-wrap; line-height: 1.32; break-inside: avoid; margin: 5pt 0 7pt 0; }
+.pb { page-break-before: always; }
+.katex-display { margin: 0.35em 0 !important; }
+.katex { font-size: 0.96em !important; }
+.refs p { font-size: 8.0pt; line-height: 1.35; padding-left: 14pt; text-indent: -14pt; margin-bottom: 3.5pt; text-align: left; }
+</style>
+</head>
+<body>
+
+<style>
+  @page { margin: 0.40in 0.46in 0.44in 0.46in; }
+  body { font-size: 8.15pt; line-height: 1.30; }
+  h1 { font-size: 14.0pt; margin-bottom: 3pt; }
+  h2 { font-size: 10.0pt; margin: 6.5pt 0 3pt 0; }
+  .eq-box { padding: 3pt 6pt; margin: 3.5pt 0 4.5pt 0; }
+  .fig img { max-height: 2.2in; width: auto; max-width: 100%; }
+  table.data { font-size: 7.25pt; margin: 3.5pt 0 4.5pt 0; }
+  table.data td, table.data th { padding: 2.4pt 4.5pt; }
+  .callout { padding: 4pt 7pt; margin: 5pt 0; font-size: 7.8pt; }
+  .refs p { font-size: 7.1pt; line-height: 1.22; margin-bottom: 1.8pt; }
+</style>
+<h1>Empirical-Bayes Upward Mobility, Social Capital, and Incarceration</h1>
+<div class="meta">
+  <b>Evidence from 72,007 U.S. Census Tracts &amp; 3,018 Counties — v1.1 + X14/X15/X16 Update</b><br/>
+  SVG-campus &nbsp;|&nbsp; Harvard Opportunity Insights / Nobel Pillar N02 Research Note<br/>
+  <span class="badge">v1.1 + X14/X15/X16</span>
+  <span class="badge">Claim Ceiling: C2 Descriptive</span>
+  <span class="badge">N = 72,007 Tracts</span>
+  <span class="badge">github.com/SVG-campus/opportunity-atlas-eb-mobility</span>
+</div>
+
+<div class="abstract">
+  <b>Abstract.</b> We apply Morris (1983) / Kline&ndash;Rose&ndash;Walters (2022) Empirical-Bayes (EB) shrinkage to public-domain Opportunity Atlas tract-level upward mobility data (<b>72,007 clean U.S. tracts</b>) and merge with Chetty et al. (2022) Social Capital Atlas county covariates (<b>3,018 matched counties</b>; <b>2,941</b> with complete controls). Adding demographic and civic controls raises explained variance from <i>R</i>&sup2; = <b>0.5259</b> to <b>0.6056</b> and <i>strengthens</i> the standardized Economic Connectedness (EC) association from <b>+0.0418</b> to <b>+0.0477</b> (HC1 SE = 0.00107, <i>t</i> = <b>44.63</b>). Across <b>71,880</b> tracts with incarceration outcomes (X14), upward mobility and jail rates at age 25 correlate at <i>r</i> = <b>&minus;0.4473</b> (Black&minus;White jail gap = <b>+3.35 pp</b> across 27,797 paired tracts). In Princeton&rsquo;s home county (Mercer, NJ), tract-level mobility spans <b>+22.5 percentile ranks</b> (p10 = 0.3109 to p90 = 0.5360) and mean jail rates reach <b>3.36%</b> (p90 = 7.71%)&mdash;nearly 3&times; adjacent Somerset (1.19%) and Middlesex (1.25%). Nonparametric bootstrap ranking intervals (X15, <i>B</i> = 500, 104 large CZs &ge;150 tracts) place Salt Lake City at rank #1 [1, 1], Toms River NJ #4 [2, 7], Newark NJ #5 [3, 7], and Memphis #104 [104, 104].
+</div>
+
+<h2>1. Empirical-Bayes Shrinkage &amp; National Spatial Results</h2>
+<p>Small-area tract estimates combine true neighborhood opportunity with binomial sampling noise. Following Morris (1983) and Kline, Rose &amp; Walters (2022, <i>QJE</i>), we shrink each tract&rsquo;s observed upward-mobility percentile (<code>kfr_pooled_pooled_p25</code>) toward the precision-weighted grand mean &mu;<sub>0</sub> = <b>0.3918</b>:</p>
+<div class="eq-box">$$\hat{\theta}_{i}^{\mathrm{EB}} = (1 - B_i)\,\hat{\theta}_i + B_i\,\mu_0, \qquad B_i = \frac{s_i^2}{s_i^2 + \tau^2}, \qquad \hat{\tau}^2 = \max\!\left(0,\, s_{\mathrm{raw}}^2 - \overline{s_i^2}\right)$$<div class="eq-label">(1)</div></div>
+<p>Across 72,007 clean tracts, raw SD is <b>0.0713</b>, estimated true between-tract signal is <b>&tau; = 0.0654</b> (&tau;/&sigma;<sub>raw</sub> = 0.917), average shrinkage weight is <b><i>B</i> = 0.1319</b>, and the White&minus;Black p25 mobility gap across 31,000 paired tracts is <b>+10.2 percentile ranks (0.1022)</b>. Figure 1 maps the 150-county NJ/PA/NY corridor; Figure 2 shows the national EC&ndash;mobility relationship and EB shrinkage density.</p>
+
+<table class="grid2">
+  <tr>
+    <td style="text-align:center;"><img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/opportunity-atlas-eb-mobility/docs/figures/fig1_nj_pa_ny_choropleth.png" style="width:100%;height:auto;border:0.5px solid #cbd5e1;"/><br/><span style="font-size:7.1pt;color:#444;"><b>Figure 1.</b> NJ/PA/NY county upward mobility &amp; Princeton (Mercer) highlight (<i>n</i> = 150 matched counties).</span></td>
+    <td style="text-align:center;"><img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/opportunity-atlas-eb-mobility/docs/figures/fig2_ec_mobility_scatter_and_eb.png" style="width:100%;height:auto;border:0.5px solid #cbd5e1;"/><br/><span style="font-size:7.1pt;color:#444;"><b>Figure 2.</b> National EC vs. mobility scatter (<i>N</i> = 3,018 counties; <i>r</i> = 0.7220) and EB shrinkage density.</span></td>
+  </tr>
+</table>
+
+<div class="pb"></div>
+<h2>2. Controlled County Regression (v1.1) &amp; Princeton Three-County Zoom</h2>
+<div class="eq-box">$$\mathrm{kfr}_{c} = \beta_0 + \beta_{\mathrm{EC}}\, z(\mathrm{EC}_c) + \mathbf{X}_c^{\top}\boldsymbol{\gamma} + \varepsilon_c, \qquad N = 2{,}941 \text{ counties (HC1 SEs)}$$<div class="eq-label">(2)</div></div>
+<table class="grid2">
+  <tr>
+    <td style="width:52%;background:#fff;border:none;padding:0;">
+      <table class="data" style="margin:0;">
+        <thead><tr><th>County Covariate (<i>N</i> = 2,941)</th><th class="num">Coef.</th><th class="num">HC1 SE</th><th class="num"><i>t</i></th></tr></thead>
+        <tbody><tr><td>Economic Connectedness (z)</td><td class='num'><b>+0.04771</b></td><td class='num'>(0.00107)</td><td class='num'>+44.63</td></tr><tr><td>Clustering (z)</td><td class='num'><b>-0.01002</b></td><td class='num'>(0.00160)</td><td class='num'>-6.26</td></tr><tr><td>Volunteering Rate (z)</td><td class='num'><b>-0.00359</b></td><td class='num'>(0.00086)</td><td class='num'>-4.15</td></tr><tr><td>Log Population 2018 (z)</td><td class='num'><b>-0.01119</b></td><td class='num'>(0.00148)</td><td class='num'>-7.55</td></tr><tr><td>Share Below p50 (z)</td><td class='num'><b>+0.00952</b></td><td class='num'>(0.00130)</td><td class='num'>+7.33</td></tr><tr><td>Civic Organizations (z)</td><td class='num'><b>-0.00102</b></td><td class='num'>(0.00093)</td><td class='num'>-1.09</td></tr><tr><td>Support Ratio (z)</td><td class='num'><b>+0.00792</b></td><td class='num'>(0.00107)</td><td class='num'>+7.41</td></tr></tbody>
+      </table>
+      <p style="font-size:7.3pt;color:#444;margin-top:3pt;">Bivariate z(EC): <b>+0.04176</b> (<i>R</i>&sup2; = <b>0.5259</b>) &rarr; Controlled: <b>+0.04771</b> (<i>R</i>&sup2; = <b>0.6056</b>). Adding civic/pop/income-share controls <i>increases</i> the EC coefficient rather than attenuating it.</p>
+    </td>
+    <td style="width:48%;background:#fff;border:none;padding:0;">
+      <img src="file:///C:/Users/svillalobosgonzalez1/.gemini/antigravity/scratch/princeton_flagship_repos/opportunity-atlas-eb-mobility/docs/figures/fig3_princeton_zoom_and_controls.png" style="width:100%;height:auto;border:0.5px solid #cbd5e1;"/>
+      <div class="cap"><b>Figure 3.</b> Tract-level distribution across Mercer, Somerset, and Middlesex Counties (NJ) plus standardized county regression coefficients (95% HC1 CIs).</div>
+    </td>
+  </tr>
+</table>
+
+<h2>3. X14: Incarceration Heterogeneity &amp; Princeton Backyard</h2>
+<p>Across <b>71,880</b> tracts with incarceration records (<code>jail_pooled_pooled_p25</code>), mean pooled incarceration at age 25 is <b>2.16%</b>. Upward income mobility and incarceration correlate strongly and negatively at the tract level (<b><i>r</i> = &minus;0.4473</b>), and county EC correlates negatively with jail rates (<b><i>r</i> = &minus;0.3599</b>). Across 27,797 paired tracts, the <b>Black&minus;White jail gap is +3.35 percentage points</b>.</p>
+<table class="data">
+  <thead><tr><th>NJ County (Princeton Area)</th><th class="num">Tracts</th><th class="num">Mean <code>kfr_p25</code></th><th class="num">p10 &rarr; p90 Spread</th><th class="num">W&minus;B Gap</th><th class="num">Mean Jail</th><th class="num">p90 Jail</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mercer County, NJ</b> (Princeton/Trenton)</td><td class="num">76</td><td class="num">0.4287</td><td class="num">0.3109 &rarr; 0.5360 (<b>+22.5</b>)</td><td class="num">+0.1056</td><td class="num"><b>3.36%</b></td><td class="num"><b>7.71%</b></td></tr>
+    <tr><td>Somerset County, NJ</td><td class="num">68</td><td class="num">0.4977</td><td class="num">0.4182 &rarr; 0.5826 (+16.4)</td><td class="num">+0.1065</td><td class="num">1.19%</td><td class="num">3.43%</td></tr>
+    <tr><td>Middlesex County, NJ</td><td class="num">175</td><td class="num">0.5025</td><td class="num">0.4256 &rarr; 0.5826 (+15.7)</td><td class="num">+0.1266</td><td class="num">1.25%</td><td class="num">3.27%</td></tr>
+  </tbody>
+</table>
+
+<h2>4. X15: Large-CZ Bootstrap 95% Ranking CIs (<i>B</i> = 500) &amp; X16: RDD Design Memo</h2>
+<table class="data">
+  <thead><tr><th>Commuting Zone (104 CZs &ge; 150 tracts)</th><th class="num">Tracts</th><th class="num">Mean EB <code>kfr</code></th><th class="num">95% Bootstrap Rank CI</th></tr></thead>
+  <tbody><tr><td>#1 Salt Lake City</td><td class='num'>342</td><td class='num'>0.4635</td><td class='num'>[1, 1]</td></tr><tr><td>#2 San Francisco</td><td class='num'>1,098</td><td class='num'>0.4575</td><td class='num'>[2, 4]</td></tr><tr><td>#3 San Jose</td><td class='num'>524</td><td class='num'>0.4565</td><td class='num'>[2, 6]</td></tr><tr><td>#4 Toms River</td><td class='num'>266</td><td class='num'>0.4560</td><td class='num'>[2, 7]</td></tr><tr><td>#5 Newark</td><td class='num'>1,333</td><td class='num'>0.4553</td><td class='num'>[3, 7]</td></tr><tr><td>#6 Des Moines</td><td class='num'>158</td><td class='num'>0.4547</td><td class='num'>[2, 9]</td></tr><tr><td>#7 Boston</td><td class='num'>1,123</td><td class='num'>0.4540</td><td class='num'>[4, 7]</td></tr><tr><td>#8 New York</td><td class='num'>2,934</td><td class='num'>0.4515</td><td class='num'>[7, 10]</td></tr><tr><td>#104 Memphis (bottom)</td><td class='num'>291</td><td class='num'>0.3551</td><td class='num'>[104, 104]</td></tr></tbody>
+</table>
+
+<div class="callout">
+  <b>Causal Boundary (C2) &amp; X16 School-Boundary RDD Design Memo (<code>docs/SCHOOL_BOUNDARY_RDD_MEMO.md</code>).</b> All Opportunity Atlas &times; Social Capital Atlas regressions are <i>descriptive C2 associations</i>, not causal effects of friending bias or neighborhood relocation. To move toward quasi-experimental identification (C4/C5) in Mercer County, NJ, <code>X16</code> specifies a Black (1999) boundary-discontinuity RDD comparing residential parcels immediately across the <b>Princeton Public Schools vs. Trenton / Ewing / Lawrence</b> attendance boundaries—requiring NJ DOE attendance polygons, CoreLogic/parcel-tax microdata, and McCrary density/covariate-smoothness balance checks.
+</div>
+
+<div class="refs">
+  <h2 style="margin-top:7pt;">References</h2>
+  <p>Black, Sandra E. 1999. &ldquo;Do Better Schools Matter? Parental Valuation of Elementary Education.&rdquo; <i>Quarterly Journal of Economics</i> 114 (2): 577&ndash;599.</p>
+  <p>Chetty, Raj, Nathaniel Hendren, Maggie R. Jones, and Sonya R. Porter. 2020. &ldquo;The Opportunity Atlas.&rdquo; <i>Quarterly Journal of Economics</i> 135 (2): 711&ndash;783.</p>
+  <p>Chetty, Raj, Matthew O. Jackson, Theresa Kuchler, et al. 2022. &ldquo;Social Capital I: Measurement and Associations with Economic Mobility.&rdquo; <i>Nature</i> 608: 108&ndash;121.</p>
+  <p>Kline, Patrick, Evan K. Rose, and Christopher R. Walters. 2022. &ldquo;Systemic Discrimination Among Large U.S. Employers.&rdquo; <i>Quarterly Journal of Economics</i> 137 (4): 1963&ndash;2036.</p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true}
+    ],
+    throwOnError: true,
+    strict: false
+  });
+  window.__KATEX_DONE__ = true;
+});
+</script>
+</body>
+</html>
