@@ -1,0 +1,75 @@
+{
+  "n_counties_controlled": 2941,
+  "bivariate_z_ec_coef": 0.04176,
+  "bivariate_r2": 0.5259,
+  "controlled_r2": 0.6056,
+  "controlled_params": {
+    "z_ec_county": {
+      "coef": 0.04771,
+      "se_hc1": 0.00107,
+      "t": 44.63
+    },
+    "z_clustering_county": {
+      "coef": -0.01002,
+      "se_hc1": 0.0016,
+      "t": -6.26
+    },
+    "z_volunteering_rate_county": {
+      "coef": -0.00359,
+      "se_hc1": 0.00086,
+      "t": -4.15
+    },
+    "z_log_pop": {
+      "coef": -0.01119,
+      "se_hc1": 0.00148,
+      "t": -7.55
+    },
+    "z_share_below_p50": {
+      "coef": 0.00952,
+      "se_hc1": 0.0013,
+      "t": 7.33
+    },
+    "z_civic_organizations_county": {
+      "coef": -0.00102,
+      "se_hc1": 0.00093,
+      "t": -1.09
+    },
+    "z_support_ratio_county": {
+      "coef": 0.00792,
+      "se_hc1": 0.00107,
+      "t": 7.41
+    }
+  },
+  "princeton_adjacent_counties_tracts": {
+    "Mercer_NJ": {
+      "n_tracts": 76,
+      "mean_kfr_p25": 0.4287,
+      "p10_tract": 0.3109,
+      "p90_tract": 0.536,
+      "iqr_tract": 0.1214,
+      "within_county_p90_minus_p10": 0.2251,
+      "white_minus_black_gap": 0.1056,
+      "paired_wb_tracts": 51
+    },
+    "Somerset_NJ": {
+      "n_tracts": 68,
+      "mean_kfr_p25": 0.4977,
+      "p10_tract": 0.4182,
+      "p90_tract": 0.5826,
+      "iqr_tract": 0.092,
+      "within_county_p90_minus_p10": 0.1644,
+      "white_minus_black_gap": 0.1065,
+      "paired_wb_tracts": 29
+    },
+    "Middlesex_NJ": {
+      "n_tracts": 175,
+      "mean_kfr_p25": 0.5025,
+      "p10_tract": 0.4256,
+      "p90_tract": 0.5826,
+      "iqr_tract": 0.0844,
+      "within_county_p90_minus_p10": 0.157,
+      "white_minus_black_gap": 0.1266,
+      "paired_wb_tracts": 122
+    }
+  }
+}
