@@ -1,0 +1,57 @@
+{
+  "n_matched_total": 3018,
+  "n_nj_pa_ny": 150,
+  "nj_pa_ny_mean_kfr": 0.438,
+  "nj_pa_ny_mean_ec": 0.8578,
+  "highlights": [
+    {
+      "fips": "34023",
+      "name": "Middlesex, New Jersey",
+      "ec": 0.8529,
+      "kfr_eb": 0.4773,
+      "tracts": 175
+    },
+    {
+      "fips": "34035",
+      "name": "Somerset, New Jersey",
+      "ec": 1.0054,
+      "kfr_eb": 0.4648,
+      "tracts": 68
+    },
+    {
+      "fips": "34029",
+      "name": "Ocean, New Jersey",
+      "ec": 0.9956,
+      "kfr_eb": 0.4496,
+      "tracts": 123
+    },
+    {
+      "fips": "34021",
+      "name": "Mercer, New Jersey",
+      "ec": 0.5673,
+      "kfr_eb": 0.4146,
+      "tracts": 76
+    },
+    {
+      "fips": "36061",
+      "name": "New York, New York",
+      "ec": 0.8273,
+      "kfr_eb": 0.4133,
+      "tracts": 280
+    },
+    {
+      "fips": "34013",
+      "name": "Essex, New Jersey",
+      "ec": 0.6377,
+      "kfr_eb": 0.4034,
+      "tracts": 209
+    },
+    {
+      "fips": "42101",
+      "name": "Philadelphia, Pennsylvania",
+      "ec": 0.7214,
+      "kfr_eb": 0.3799,
+      "tracts": 373
+    }
+  ]
+}
